@@ -1064,6 +1064,28 @@ body.solo .vp,body.solo .sk{padding-top:calc(14px + env(safe-area-inset-top));pa
 .crban{background:#fff;box-shadow:0 0 0 1px #E6EBF4,0 8px 20px -16px rgba(20,26,63,.6);border-radius:14px;padding:8px 8px 8px 14px}
 .crban span{color:#3B4B73;font-size:13px}.crban b{color:var(--navy)}
 .crban button{background:linear-gradient(135deg,#141A3F,#2C2A6E);color:#FFD979;box-shadow:inset 0 0 0 1px rgba(255,217,121,.3);padding:7px 13px;font-size:12.5px}
+/* Eltern-Wochenblick */
+#pParents{overflow:auto;background:#F7F9FC}
+.parents{width:100%;box-sizing:border-box;max-width:760px;margin:0 auto;padding:28px 24px 56px;display:flex;flex-direction:column;gap:16px}
+.pgate{max-width:420px;width:100%;margin:40px auto 0;border-radius:24px;padding:28px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pgic{width:52px;height:52px;border-radius:16px;background:#EEF3FF;display:flex;align-items:center;justify-content:center}.pgic img{width:26px;height:26px}
+.pgate h2{margin:8px 0 0;font:900 22px 'Nunito',sans-serif}.pgate p{margin:0;color:#6A7BA6;font-weight:700}
+.pgf{display:flex;flex-direction:column;gap:12px;width:100%;margin-top:14px}
+.pgf label{display:flex;align-items:center;justify-content:center;gap:10px;font:900 22px 'Nunito',sans-serif}
+.pgf input::-webkit-inner-spin-button,.pgf input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.pgf input{-moz-appearance:textfield;width:110px;height:48px;border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px #DCE4F0;font:900 20px 'Nunito',sans-serif;text-align:center;color:var(--navy)}
+.phd h2{margin:0;font:900 26px 'Nunito',sans-serif}.phd p{margin:4px 0 0;color:#6A7BA6;font-weight:700}
+.pstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.app:not(.wide) .pstats,.app.mid .pstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pst{border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:2px}.pst img{width:22px;height:22px;margin-bottom:6px}
+.pst b{font:900 22px 'Nunito',sans-serif}.pst small{color:#6A7BA6;font-weight:700;font-size:12.5px}
+.ptip{border-radius:18px;padding:14px 16px;display:flex;gap:10px;align-items:flex-start;font-weight:700;color:#33466F}.ptip b{color:var(--navy);flex:none}
+.parents h3{margin:8px 0 0;font:900 17px 'Nunito',sans-serif}
+.plist{background:#fff;border-radius:18px;box-shadow:0 0 0 1px #E6EDF7;padding:6px 16px}
+.prow{display:grid;grid-template-columns:110px 1fr 50px;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #EEF2F8}.prow:first-child{border-top:0}
+.prow b{font-weight:800}.prow small{color:#8A99BC;font-weight:800;text-align:right}
+.pnote{color:#8A99BC;font-weight:700;font-size:13px;margin:0}
+/* Erklär's Lumo */
+.tbtn.tch{background:#F2F6FC}
 /* Rechtliches */
 .legal{position:absolute;inset:0;z-index:45;background:#fff;display:flex;flex-direction:column;animation:fadeUp .3s both}
 .legal[hidden]{display:none}
@@ -1230,6 +1252,7 @@ for(var b=0;b<m.addedNodes.length;b++){var n=m.addedNodes[b];if(n.nodeType!==1)c
               <div class="trbox" id="trBox" hidden><div class="trcard"><div class="trhead"><b>Transkript</b><span class="trsp"></span><button class="btn main" id="trCopy" type="button">Kopieren</button><button class="tb" id="trClose" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><p class="trhint">Nur für dich als Admin. Kopieren und Claude schicken, dann kann Claude Lumo verbessern.</p><textarea id="trText" readonly></textarea></div></div>
               <div class="panel" id="pHome"><div class="home" id="homeIn"></div></div>
               <div class="panel" id="pCourse"><div class="course" id="courseIn"></div></div>
+              <div class="panel" id="pParents"><div class="parents" id="parentsIn"></div></div>
               <div class="panel on" id="pChat">
                 <div class="msgs" id="msgs"></div>
                 <div class="crban" id="crBan" hidden><span id="crBanT"></span><button type="button" id="crBanB">Plus ansehen</button></div>
@@ -1435,6 +1458,10 @@ for(var b=0;b<m.addedNodes.length;b++){var n=m.addedNodes[b];if(n.nodeType!==1)c
                 <label class="srow"><span class="si"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/crown.png" alt="" width="20" height="20"></span><span class="st">Plus für mich (Test)<small>Schaltet Plus 30 Tage für dein Konto frei</small></span><input type="checkbox" class="sw" id="optMyPlus"></label>
                 <label class="srow"><span class="si"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/visible.png" alt="" width="20" height="20"></span><span class="st">App wie Free-Nutzer ansehen<small>Zeigt Plus-Werbung und Sperren, nur zum Anschauen</small></span><input type="checkbox" class="sw" id="optAsFree"></label>
                 <button class="srow" type="button" id="openDev"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></span><span class="st">Entwicklereinstellungen<small>KI-Schlüssel, Kosten, Modell, Warnungen</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+              </div>
+              <div class="group">
+                <div class="gt">Für Eltern</div>
+                <button class="srow" type="button" id="openParents"><span class="si"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/family.png" alt="" width="20" height="20"></span><span class="st">Eltern-Wochenblick<small>Lernzeit und Fortschritt der Woche, ohne Chats</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
               </div>
               <div class="group">
                 <div class="gt">Hilfe & Rechtliches</div>
@@ -1881,7 +1908,7 @@ function drawer(o){$('drawer').classList.toggle('open',o);$('scrim').classList.t
 $('openDrawer').addEventListener('click',()=>drawer(true));
 $('closeDrawer').addEventListener('click',()=>drawer(false));
 $('scrim').addEventListener('click',()=>drawer(false));
-function panel(id,title){if(split&&id!=='pChat'&&id!=='pBoard')setSplit(false);bmode(id==='pBoard');$('drawer').classList.remove('fly');document.querySelector('.app').classList.toggle('onhome',id==='pHome');for(const p of['pHome','pCourse','pChat','pBoard','pBoards','pMore','pTest','pCards','pPlans','pProg','pFocus','pPlus','pVideos'])$(p).classList.toggle('on',p===id);$('paneTitle').textContent=title;
+function panel(id,title){if(split&&id!=='pChat'&&id!=='pBoard')setSplit(false);bmode(id==='pBoard');$('drawer').classList.remove('fly');document.querySelector('.app').classList.toggle('onhome',id==='pHome'||id==='pParents'||id==='pCourse');for(const p of['pHome','pCourse','pParents','pChat','pBoard','pBoards','pMore','pTest','pCards','pPlans','pProg','pFocus','pPlus','pVideos'])$(p).classList.toggle('on',p===id);$('paneTitle').textContent=title;
   $('goHome').setAttribute('aria-current',id==='pHome'||id==='pCourse');$('goChat').setAttribute('aria-current',id==='pChat'&&!split);$('goCards').setAttribute('aria-current',id==='pCards');$('goBoard').setAttribute('aria-current',id==='pBoard'||id==='pBoards');$('goVideos').setAttribute('aria-current',id==='pVideos');$('goFocus').setAttribute('aria-current',id==='pFocus');
   if(id==='pBoard')setTimeout(fitBoard,30);renderList();drawer(false)}
 $('goBoard').addEventListener('click',()=>{panel('pBoards','Whiteboards');listBoards()});
@@ -2028,12 +2055,13 @@ async function sendChat(t,o={}){
   const c=chat;await saveChat(c);
   const dots=document.createElement('div');dots.className='b a dots';dots.innerHTML='<i></i><i></i><i></i>';$('msgs').appendChild(dots);$('msgs').scrollTop=1e9;
   try{
-    const want=!o.sys&&/zeichn|mal |male|malen|skizz|bild|grafik|diagramm|veranschaulich|zeig|tafel|animier|animation|beweg|ablauf/i.test(t);
+    const want=!o.sys&&!teachOf(chat)&&/zeichn|mal |male|malen|skizz|bild|grafik|diagramm|veranschaulich|zeig|tafel|animier|animation|beweg|ablauf/i.test(t);
     let sys=o.sys?SYS+o.sys:want?SYS+DRAW_GUIDE:SYS,msgs=context(c.msgs);
     if(o.img){const lm=msgs[msgs.length-1];lm.content=[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:o.img.split(',')[1]}},{type:'text',text:'[Das Kind hat dir diese Zeichnung geschickt. Schau sie dir genau an und hilf passend dazu.]\n'+t}]}
     if(split&&!o.sys){const img=boardImage();sys=BOARD_SYS+(want?DRAW_GUIDE:'')+'\nIM CHAT NEBEN DER TAFEL: Du darfst hier normal im Chat erklären (bis 80 Wörter). Zeichnungen landen automatisch auf der Tafel daneben.';
       const lm=msgs[msgs.length-1];if(img&&lm&&lm.role==='user')lm.content=[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img.data}},{type:'text',text:lastInfo()+'[Aktuelles Papier: '+PAPERS[paper]+'] [Whiteboard-Bild: '+img.w+' x '+img.h+' Pixel. Für Zeichnungen an einer bestimmten Stelle im Bild: <svg data-place="view" viewBox="0 0 '+img.w+' '+img.h+'">]\n'+lm.content+(want?'\n\n(Zeichne das in einem ```svg``` Block auf die Tafel.)':'')}]}
     if(o.voice)sys=SYS+VOICE_SYS;
+    const tm=teachOf(c);if(tm&&!o.sys&&!o.voice&&!split)sys=SYS.split('\n').filter(l=>!/^(LERNPLAN|LERNVIDEOS|KNÖPFE|TAFEL|NEUES THEMA):/.test(l)).join('\n')+TEACH_SYS(tm.f,tm.t);
     const a=(await askClaude(msgs,sys,o.max||(want?4000:2500),want&&!o.voice))||'Hmm, da ist mir gerade nichts eingefallen. Frag mich bitte nochmal!';
     dots.remove();c.msgs.push({role:'assistant',content:a,meta:{...lastMeta,t:Date.now()}});if(chat===c){bubble('assistant',a);chips()}await saveChat(c);if(!/^(WARNUNG|Das ist kein)/.test(a.trim())){gainXP(3);if(split&&!o.sys)applyBoardAnswer(a,t);else if(/\[\[TAFEL\]\]/i.test(a)&&!o.voice)tafelOpen(a,t,c)}
     const pm=a.match(/\[\[PLAN:([^\]]+)\]\]/);if(pm)makePlan(pm[1].split('|').map(x=>x.trim()).filter(Boolean),c);
@@ -2430,7 +2458,7 @@ $('bform').addEventListener('submit',async e=>{
 const IC8=n=>'<img src="https://img.icons8.com/fluency-systems-regular/96/'+n+'.png" alt="" width="16" height="16">';
 const OVERVIEW='\nAUSNAHME FÜR DIESE ANTWORT (geht der Längenregel vor): Erkläre das GANZE aktuelle Thema als große, gut gegliederte Übersicht mit bis zu 350 Wörtern. Überschriften als eigene Zeile mit "## ", darunter kurze Stichpunkte mit "- ", wichtige Fachbegriffe **fett**, auch kleine Sachen ganz einfach erklärt, mindestens ein Beispiel, am Ende "## Merke" mit 2 bis 3 Merksätzen. Keine Zeichnung, keine Rückfrage.';
 const AGE=n=>'\nAUSNAHME FÜR DIESE ANTWORT (geht dem Profil des Kindes vor): Erkläre das aktuelle Thema nochmal genau so, als wäre das Kind '+n+' Jahre alt. '+(n<=5?'Ganz einfache, kurze Wörter, ein Vergleich aus dem Alltag oder mit Spielzeug/Tieren, keine Fachwörter.':n<=10?'Einfache Sprache wie in der Grundschule, ein anschauliches Beispiel, höchstens ein Fachwort, das du erklärst.':'Wie für einen Erwachsenen: fachlich genau, mit den richtigen Fachbegriffen und Zusammenhängen.')+' Höchstens 120 Wörter.';
-function chips(){
+function chips(){if(teachOf(chat))return;
   document.querySelectorAll('.chips').forEach(x=>x.remove());
   if(!chat||!chat.msgs.length)return;const last=chat.msgs[chat.msgs.length-1];
   if(last.role!=='assistant'||/^(WARNUNG: Lumo gibt keine|Das ist kein (Thema zur Schule|Schulthema))/.test(last.content.trim())||last.content.includes('[[KEIN_SCHULTHEMA]]'))return;
@@ -2442,6 +2470,7 @@ function chips(){
   w.appendChild(ag);
   mk('note','Karteikarten',()=>cardsFromChat());
   mk('exam','Testklassenarbeit',()=>openTest(true));
+  if(chat&&!teachOf(chat))mk('school','Ich erklär’s dir',()=>startTeach('',chat.title));
   $('msgs').appendChild(w);$('msgs').scrollTop=1e9;
 }
 function ctxPlus(msgs,text){const c=context(msgs);if(c.length&&c[c.length-1].role==='user')c[c.length-1].content+='\n\n'+text;else c.push({role:'user',content:text});return c}
@@ -2888,7 +2917,7 @@ Sachunterricht:[[1,'Jahreszeiten'],[2,'Unser Körper'],[3,'Wasser'],[4,'Strom un
 let homeProf=null,homeProfLoaded=false;
 const progKey=()=>'lumo-prog-'+(uid||'gast');
 function progAll(){try{return JSON.parse(localStorage.getItem(progKey())||'{}')}catch(e){return{}}}
-function progSet(f,t,v){const p=progAll();const k=f+'|'+t;if(v)p[k]=v;else delete p[k];try{localStorage.setItem(progKey(),JSON.stringify(p))}catch(e){}}
+function progSet(f,t,v){const p=progAll();const k=f+'|'+t;if(v===2&&p[k]!==2)progStamp(f,t);if(v)p[k]=v;else delete p[k];try{localStorage.setItem(progKey(),JSON.stringify(p))}catch(e){}}
 function courseTopics(f){const all=TOPICS[f]||[];const k=+(homeProf&&homeProf.klasse)||0;if(!k)return{now:all,old:[]};
   return{now:all.filter(x=>x[0]===k||(x[0]===k+1&&!all.some(y=>y[0]===k))),old:all.filter(x=>x[0]<k).reverse()}}
 function courseStat(f){const{now}=courseTopics(f),p=progAll();let d=0,s=0;for(const x of now){const v=p[f+'|'+x[1]];if(v===2)d++;else if(v===1)s++}
@@ -2924,6 +2953,7 @@ async function renderHome(){
   head.appendChild(ginBuild(homeAsk));
   const sg=hEl('div','hsg');const ex=subj.includes('Mathe')?'Erklär mir Brüche':'Erklär mir ein neues Thema';
   for(const t of[ex,'Frag mich Vokabeln ab','Hilf mir bei den Hausaufgaben']){const b=hEl('button','glass');b.type='button';b.textContent=t;b.addEventListener('click',()=>homeAsk(t));sg.appendChild(b)}
+  {const b=hEl('button','glass');b.type='button';b.textContent='🎓 Ich erklär dir was';b.addEventListener('click',()=>startTeach('',''));sg.appendChild(b)}
   head.appendChild(sg);H.appendChild(head);homeStats();
   const sec=(title,more,fn)=>{const s=hEl('section','hsec');const hh=hEl('div','hsh');const t=hEl('h2');t.textContent=title;hh.appendChild(t);if(more){const m=hEl('button');m.type='button';m.textContent=more;m.addEventListener('click',fn);hh.appendChild(m)}s.appendChild(hh);H.appendChild(s);return s};
   /* Kurse */
@@ -2960,10 +2990,60 @@ function renderCourse(){const f=curCourse,W=$('courseIn');if(!W||!f)return;const
       const sb=hEl('button','tst'+(s?' s'+s:''),s===2?hImg('check'):'');sb.type='button';sb.title=s===2?'Wieder offen':'Als geschafft markieren';sb.addEventListener('click',()=>{progSet(f,t,s===2?1:2);if(s!==2)try{gainXP(10)}catch(e){}renderCourse()});
       const tx=hEl('div','ttx','<b></b><small></small>');tx.querySelector('b').textContent=t;tx.querySelector('small').textContent='Klasse '+k+(vid&&LUMO_VIDEOS[vid]?' · Video':'')+(s===2?' · geschafft':s===1?' · angefangen':'');
       const bt=hEl('div','tbtns');if(vid&&LUMO_VIDEOS[vid]){const v=hEl('button','tbtn vid glass',hImg('play'));v.type='button';v.title='Video ansehen';v.addEventListener('click',()=>{progSet(f,t,Math.max(1,s));openVideo(vid)});bt.appendChild(v)}
+      const tc=hEl('button','tbtn tch',hImg('school'));tc.type='button';tc.title='Ich erkläre es Lumo';tc.setAttribute('aria-label','Ich erkläre es Lumo');tc.addEventListener('click',()=>{progSet(f,t,Math.max(1,s));startTeach(f,t)});bt.appendChild(tc);
       const go=hEl('button','tbtn go',(s?'Weiter':'Lernen'));go.type='button';go.addEventListener('click',()=>learnTopic(f,t));bt.appendChild(go);
       r.append(sb,tx,bt);L.appendChild(r)}};
   grp(homeProf&&homeProf.klasse?'Deine Klasse':'Themen',now);grp('Wiederholen',old);
   if(L.children.length)W.appendChild(L);
+}
+
+
+/* ================= Erklär's Lumo: Rollentausch ================= */
+const TEACH_SYS=(f,t)=>'\nROLLENTAUSCH „Erklär’s Lumo“: Das Kind ist jetzt der Lehrer'+(t?' und erklärt DIR das Thema „'+t+'“'+(f?' ('+f+')':''):'. Es sagt dir zuerst, welches Thema es erklärt')+'. Du spielst einen neugierigen Mitschüler, der das Thema noch nicht kann. Erkläre NICHTS selbst und verrate keine Lösung. Antworte mit höchstens 50 Wörtern: 1) Sag konkret, was an der Erklärung gut oder richtig war. 2) Stell genau EINE Rückfrage, die prüft, ob das Kind das Wichtigste verstanden hat (z. B. ein Beispiel, ein Warum, ein Sonderfall). Ist etwas falsch, frag freundlich nach („Wie meinst du das mit …?“), statt es zu korrigieren. Schickt das Kind eine Zeichnung, geh auf die Zeichnung ein. Nach der dritten Erklärung des Kindes: kurzes Fazit mit einer Sache, die richtig gut war, und einem Tipp, was es noch üben kann. Keine Zeichnungen, keine Knöpfe, keine Videos.';
+function startTeach(f,t){
+  const intro=t?'Super, du bist jetzt der Lehrer! 🎓 Erklär mir „'+t+'“ so, als wüsste ich gar nichts darüber. Du kannst schreiben, sprechen oder zeichnen.':'Super, du bist jetzt der Lehrer! 🎓 Welches Thema erklärst du mir? Schreib es einfach auf und leg los.';
+  chat={id:null,title:t?'Ich erkläre: '+t:'Ich erkläre Lumo',at:new Date().toISOString(),msgs:[{role:'assistant',content:intro,teach:{f:f||'',t:t||''}}]};
+  chats.unshift(chat);panel('pChat',chat.title);renderMsgs();renderList();saveChat(chat);setTimeout(()=>ta.focus(),200);
+}
+const teachOf=c=>c&&c.msgs&&(c.msgs.find(m=>m&&m.teach)||{}).teach;
+
+/* ================= Eltern-Wochenblick ================= */
+function progStamp(f,t){try{const k='lumo-progt-'+(uid||'gast'),o=JSON.parse(localStorage.getItem(k)||'{}');o[f+'|'+t]=Date.now();localStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+function progTimes(){try{return JSON.parse(localStorage.getItem('lumo-progt-'+(uid||'gast'))||'{}')}catch(e){return{}}}
+let parentQ=null;
+function openParents(){const a=12+Math.floor(Math.random()*8),b=6+Math.floor(Math.random()*4);parentQ=a*b;
+  panel('pParents','Für Eltern');const W=$('parentsIn');W.textContent='';
+  const g=hEl('div','pgate glass','<span class="pgic">'+hImg('lock')+'</span><h2>Nur für Erwachsene</h2><p>Bitte löse die Aufgabe, um den Wochenblick zu öffnen.</p><form class="pgf"><label><b></b><input type="number" inputmode="numeric" autocomplete="off" aria-label="Ergebnis"></label><button class="btn main" type="submit">Öffnen</button></form><p class="msg" role="status"></p>');
+  g.querySelector('b').textContent=a+' × '+b+' =';
+  g.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const v=+g.querySelector('input').value;if(v===parentQ)renderParents();else{const m=g.querySelector('.msg');m.className='msg bad';m.textContent='Das stimmt leider nicht.';g.querySelector('input').select()}});
+  W.appendChild(g);setTimeout(()=>{try{g.querySelector('input').focus()}catch(e){}},250)}
+async function renderParents(){const W=$('parentsIn');W.textContent='';
+  if(!homeProfLoaded){homeProfLoaded=true;try{homeProf=await loadProfile()}catch(e){}}
+  const wk=Date.now()-7*864e5,p=progAll(),pt=progTimes();
+  let focus=[];try{focus=await learnList('focus')}catch(e){}
+  const mins=focus.filter(x=>x.data&&Date.parse(x.data.at||x.created_at||0)>=wk).reduce((s,x)=>s+(+x.data.done||0),0);
+  const doneWeek=Object.keys(p).filter(k=>p[k]===2&&(pt[k]||0)>=wk);
+  const started=Object.keys(p).filter(k=>p[k]===1);
+  const chatsWeek=chats.filter(c=>Date.parse(c.at||0)>=wk&&!teachOf(c)).length,teachWeek=chats.filter(c=>Date.parse(c.at||0)>=wk&&teachOf(c)).length;
+  const hd=hEl('div','phd');const h=hEl('h2');h.textContent='Wochenblick'+(userName?' für '+userName:'');const sub=hEl('p');sub.textContent='Die letzten 7 Tage · Chats bleiben privat';hd.append(h,sub);W.appendChild(hd);
+  const S=hEl('div','pstats');
+  for(const[ic,val,lab]of[['stopwatch',mins+' Min.','Lernzeit im Lerntracker'],['checked',String(doneWeek.length),'Themen geschafft'],['chat',String(chatsWeek),'Fragen-Chats mit Lumo'],['fire-element',liveStreak()+(liveStreak()===1?' Tag':' Tage'),'Streak']]){
+    const c=hEl('div','pst glass',hImg(ic)+'<b></b><small></small>');c.querySelector('b').textContent=val;c.querySelector('small').textContent=lab;S.appendChild(c)}
+  W.appendChild(S);
+  /* Tipp ohne KI */
+  const tip=hEl('div','ptip glass');let tt='';
+  if(started.length){const k=started[0].split('|');tt='„'+k[1]+'“ in '+k[0]+' ist angefangen, aber noch nicht geschafft. Ein kurzer gemeinsamer Blick oder „Erklär’s Lumo“ lohnt sich.'}
+  else if(doneWeek.length){const k=doneWeek[0].split('|');tt='Diese Woche wurde „'+k[1]+'“ geschafft. Lassen Sie es sich doch einmal erklären, das festigt das Wissen.'}
+  else if(mins<30)tt='Diese Woche war wenig Lernzeit. Schon 15 Minuten am Tag mit dem Lerntracker helfen.';
+  else tt='Gute Woche! Regelmäßige kurze Einheiten sind wirksamer als lange Lernnachmittage.';
+  if(teachWeek)tt+=' Ihr Kind hat Lumo diese Woche '+teachWeek+'× selbst etwas erklärt.';
+  tip.innerHTML='<b>Tipp</b><span></span>';tip.querySelector('span').textContent=tt;W.appendChild(tip);
+  /* Fächer */
+  const fae=((homeProf&&homeProf.faecher)||[]).filter(f=>TOPICS[f]);const L=hEl('div','plist');
+  for(const f of(fae.length?fae:Object.keys(TOPICS).slice(0,4))){const st=courseStat(f),c=FCOL[f]||['#5C7CFA'];const r=hEl('div','prow','<b></b><span class="kbar"><i></i></span><small></small>');
+    r.style.setProperty('--kc',c[0]);r.querySelector('b').textContent=f;r.querySelector('i').style.width=st.pct+'%';r.querySelector('small').textContent=st.d+' / '+st.n;L.appendChild(r)}
+  const lh=hEl('h3');lh.textContent='Fortschritt in den Kursen';W.append(lh,L);
+  const note=hEl('p','pnote');note.textContent='Lumo zeigt Eltern bewusst keine Chat-Inhalte, damit Ihr Kind frei fragen kann.';W.appendChild(note);
 }
 
 function openHome(){panel('pHome','Start');renderHome()}
@@ -3008,7 +3088,7 @@ $('avSave').addEventListener('click',async()=>{
 
 /* ================= Plus-Werbung ================= */
 $('optAsFree').checked=asFree();$('optAsFree').addEventListener('change',e=>{try{localStorage.setItem('lumo-asfree',e.target.checked?'1':'0')}catch(_){}plusAds();if($('pHome').classList.contains('on'))renderHome()});
-$('dPlus').addEventListener('click',openPlus);$('upgBtn').addEventListener('click',openPlus);
+$('openParents').addEventListener('click',()=>{show('main');openParents()});$('dPlus').addEventListener('click',openPlus);$('upgBtn').addEventListener('click',openPlus);
 $('crBanB').addEventListener('click',openPlus);
 function plusAds(){const c=credit,app=document.querySelector('.app');app.classList.toggle('isplus',isPlus());
   const show=!isPlus()&&c.credits_max!=null&&c.credits_max<9999&&c.credits_left<=5;$('crBan').hidden=!show;
