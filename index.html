@@ -1112,6 +1112,33 @@ body.solo .vp,body.solo .sk{padding-top:calc(14px + env(safe-area-inset-top));pa
 .plan label .sday{margin-left:auto;font-size:12px;font-weight:800;color:#8A99BC;white-space:nowrap}
 .plan label .sday.now{color:#3D7BF7}
 .htools2{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important}
+/* ===== Lumo lebt: der gelbe Ring ===== */
+@keyframes breathe{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,194,61,0)}50%{transform:scale(1.14);box-shadow:0 0 0 6px rgba(255,194,61,.18)}}
+@keyframes hop{0%{transform:translateY(0)}30%{transform:translateY(-9px) scale(1.08)}55%{transform:translateY(0) scale(.94,1.06)}75%{transform:translateY(-3px)}100%{transform:none}}
+@keyframes look{0%{transform:translateX(0)}100%{transform:translateX(3px) translateY(1px)}}
+.dhead .logo .o,.glogo i{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+body.thinking .dhead .logo .o,body.thinking .glogo i,body.thinking .hiLogo .o{animation:breathe 1.6s ease-in-out infinite}
+body.hop .dhead .logo .o,body.hop .glogo i,body.hop .hiLogo .o{animation:hop .7s cubic-bezier(.2,.8,.2,1)}
+.gin:focus-within .glogo i{transform:translateX(4px) translateY(1px)}
+.gin:focus-within .glogo{opacity:.55}
+/* ===== Thema geschafft ===== */
+@keyframes streak{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
+.kbar{position:relative}
+.kbar.shine::after{content:'';position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,214,107,.95),transparent);animation:streak 1.1s cubic-bezier(.2,.8,.2,1) 2}
+.kbar.shine i{background:linear-gradient(90deg,var(--kc,#3D7BF7),#FFC23D)!important}
+.kic{position:relative}
+.kic.gold::after{content:'';position:absolute;inset:-4px;border-radius:inherit;box-shadow:0 0 0 2.5px #FFC23D;animation:popIn .5s cubic-bezier(.2,.8,.2,1)}
+.cdone{display:flex;align-items:center;gap:8px;margin:-6px 0 0;font:900 15px 'Nunito',sans-serif;color:#7A5200;background:#FFF6DA;border-radius:14px;padding:10px 14px;animation:fadeUp .45s cubic-bezier(.2,.8,.2,1) both}
+.cdone i{width:14px;height:14px;border-radius:50%;border:3.5px solid #FFC23D;flex:none}
+/* ===== Kopfzeile wird beim Scrollen zu Glas ===== */
+.top{transition:background-color .3s,box-shadow .3s,border-color .3s}
+.app.wide .top{background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;position:relative;z-index:5}
+.app.wide.scrolled .top{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 -1px 0 rgba(14,30,74,.05),0 12px 24px -20px rgba(14,30,74,.4)}
+.app.wide .top::after{content:'';position:absolute;left:0;right:0;top:100%;height:18px;background:linear-gradient(rgba(247,249,252,.9),transparent);opacity:0;transition:opacity .3s;pointer-events:none}
+.app.wide.scrolled .top::after{opacity:1}
+/* Handy: Eingabe wird beim Runterscrollen schmal */
+.cbox .composer .mic{transition:width .3s cubic-bezier(.2,.8,.2,1),opacity .2s,margin .3s;overflow:hidden}
+.app:not(.wide) .cbox.slim:not(.act) .composer .mic{width:0!important;min-width:0!important;padding:0!important;margin:0!important;opacity:0;border:0}
 /* Rechtliches */
 .legal{position:absolute;inset:0;z-index:45;background:#fff;display:flex;flex-direction:column;animation:fadeUp .3s both}
 .legal[hidden]{display:none}
@@ -1756,7 +1783,8 @@ let lastMeta={};
 function memText(){try{const t=chats.slice(0,12).map(c=>c.title).filter(Boolean),p=progAll(),ks=Object.keys(p);
   const done=ks.filter(k=>p[k]===2).map(k=>k.replace('|',': ')).slice(0,15),st=ks.filter(k=>p[k]===1).map(k=>k.replace('|',': ')).slice(0,10);
   if(!t.length&&!done.length&&!st.length)return'';let m='\nLERNGEDÄCHTNIS (nutze es, ohne es aufzuzählen):';if(t.length)m+='\n- Letzte Chat-Themen: '+t.join('; ');if(done.length)m+='\n- Geschafft: '+done.join('; ');if(st.length)m+='\n- Angefangen: '+st.join('; ');return m.slice(0,900)}catch(e){return''}}
-async function askClaude(messages,system,maxTokens,draw){
+async function askClaude(...a){thinkOn();try{return await askClaude0(...a)}finally{thinkOff()}}
+async function askClaude0(messages,system,maxTokens,draw){
   if(!sb)throw new Error('Keine Verbindung zum Server.');lastMeta={};system=(system||'')+memText();
   const{data,error}=await sb.functions.invoke('chat',{body:{messages,system,max_tokens:maxTokens||600,draw:!!draw}});
   if(error){let m=error.message;try{const j=await error.context.json();if(j&&j.error)m=j.error;setCredit(j)}catch(e){}throw new Error(m)}
@@ -1937,7 +1965,7 @@ function drawer(o){$('drawer').classList.toggle('open',o);$('scrim').classList.t
 $('openDrawer').addEventListener('click',()=>drawer(true));
 $('closeDrawer').addEventListener('click',()=>drawer(false));
 $('scrim').addEventListener('click',()=>drawer(false));
-function panel(id,title){if(split&&id!=='pChat'&&id!=='pBoard')setSplit(false);bmode(id==='pBoard');$('drawer').classList.remove('fly');document.querySelector('.app').classList.toggle('onhome',id==='pHome'||id==='pParents'||id==='pCourse'||id==='pDrill');for(const p of['pHome','pCourse','pParents','pDrill','pChat','pBoard','pBoards','pMore','pTest','pCards','pPlans','pProg','pFocus','pPlus','pVideos'])$(p).classList.toggle('on',p===id);$('paneTitle').textContent=title;
+function panel(id,title){if(split&&id!=='pChat'&&id!=='pBoard')setSplit(false);bmode(id==='pBoard');$('drawer').classList.remove('fly');document.querySelector('.app').classList.remove('scrolled');document.querySelector('.app').classList.toggle('onhome',id==='pHome'||id==='pParents'||id==='pCourse'||id==='pDrill');for(const p of['pHome','pCourse','pParents','pDrill','pChat','pBoard','pBoards','pMore','pTest','pCards','pPlans','pProg','pFocus','pPlus','pVideos'])$(p).classList.toggle('on',p===id);$('paneTitle').textContent=title;
   $('goHome').setAttribute('aria-current',id==='pHome'||id==='pCourse');$('goChat').setAttribute('aria-current',id==='pChat'&&!split);$('goCards').setAttribute('aria-current',id==='pCards');$('goDrill').setAttribute('aria-current',id==='pDrill');$('goBoard').setAttribute('aria-current',id==='pBoard'||id==='pBoards');$('goVideos').setAttribute('aria-current',id==='pVideos');$('goFocus').setAttribute('aria-current',id==='pFocus');
   if(id==='pBoard')setTimeout(fitBoard,30);renderList();drawer(false)}
 $('goBoard').addEventListener('click',()=>{panel('pBoards','Whiteboards');listBoards()});
@@ -2808,7 +2836,7 @@ function quizCard(q){const c=document.createElement('div');c.className='quiz';if
   const h=document.createElement('div');h.className='qh';h.innerHTML='<img class="i8" src="'+I8+'quiz.png" alt="" width="18" height="18">';const hb=document.createElement('b');hb.textContent=q[0];h.appendChild(hb);c.appendChild(h);
   let done=false;ans.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.className='qa2';const n=document.createElement('i');n.textContent=String.fromCharCode(65+i);b.append(n,a);
     b.addEventListener('click',()=>{if(done)return;done=true;b.classList.add(i===right?'r':'w');if(i!==right&&c.querySelectorAll('.qa2')[right])c.querySelectorAll('.qa2')[right].classList.add('r');
-      const fb=document.createElement('p');fb.className='qfb '+(i===right?'r':'w');fb.textContent=i===right?'Richtig! Super gemacht.':'Nicht ganz. Die richtige Antwort ist markiert.';c.appendChild(fb);if(i===right)gainXP(2)});c.appendChild(b)});
+      const fb=document.createElement('p');fb.className='qfb '+(i===right?'r':'w');fb.textContent=i===right?'Richtig! Super gemacht.':'Nicht ganz. Die richtige Antwort ist markiert.';c.appendChild(fb);if(i===right){gainXP(2);lumoHop()}});c.appendChild(b)});
   return c}
 function videoCard(k){const v=LUMO_VIDEOS[k],b=document.createElement('button');b.type='button';b.className='vcard';
   const th=document.createElement('div');th.className='vth';th.innerHTML='<svg viewBox="0 0 640 360" class="vs still">'+v.scenes[Math.min(1,v.scenes.length-1)].svg+'</svg><span class="vpi"><img class="i8 w" src="'+I8+'play.png" alt="" width="22" height="22"></span>';
@@ -2997,7 +3025,7 @@ async function renderHome(){
     const b=hEl('button','kcard glass');b.type='button';b.style.setProperty('--kc',c[0]);
     b.innerHTML='<span class="kic" style="background:'+c[1]+'">'+hImg(c[2])+'</span><span class="kmain"><b></b><small></small><span class="kbar"><i style="width:'+st.pct+'%"></i></span></span><span class="kpct">'+st.pct+' %</span>';
     b.querySelector('b').textContent=f;b.querySelector('small').textContent=st.n?(st.next?'Weiter: '+st.next[1]:'Alles geschafft!')+' · '+st.d+' von '+st.n+' Themen':'Frag Lumo zu '+f;
-    b.querySelector('.kic img').style.filter=icFilter(c[0]);
+    b.querySelector('.kic img').style.filter=icFilter(c[0]);if(st.d)b.querySelector('.kic').classList.add('gold');
     b.addEventListener('click',()=>openCourse(f));KG.appendChild(b)}
   ks.appendChild(KG);
   homeToday();
@@ -3014,16 +3042,17 @@ async function renderHome(){
 /* Farbe für schwarze Icons (einfacher Filter) */
 function icFilter(hex){const m={'#3D7BF7':'invert(39%) sepia(87%) saturate(2700%) hue-rotate(211deg) brightness(99%)','#E8590C':'invert(45%) sepia(83%) saturate(2400%) hue-rotate(5deg) brightness(95%)','#7048E8':'invert(32%) sepia(76%) saturate(3200%) hue-rotate(245deg) brightness(93%)','#0CA678':'invert(47%) sepia(83%) saturate(1800%) hue-rotate(135deg) brightness(92%)','#E67700':'invert(48%) sepia(90%) saturate(2300%) hue-rotate(15deg) brightness(97%)','#D6336C':'invert(30%) sepia(70%) saturate(3000%) hue-rotate(320deg) brightness(90%)','#9C6644':'invert(42%) sepia(30%) saturate(900%) hue-rotate(340deg) brightness(88%)','#1C7ED6':'invert(40%) sepia(90%) saturate(1800%) hue-rotate(195deg) brightness(92%)'};return m[hex]||'invert(36%) sepia(60%) saturate(2000%) hue-rotate(215deg) brightness(95%)'}
 /* Kursseite */
-let curCourse=null;
+let curCourse=null,justDone=null;
 function openCourse(f){curCourse=f;panel('pCourse',f);renderCourse()}
 function renderCourse(){const f=curCourse,W=$('courseIn');if(!W||!f)return;const c=FCOL[f]||['#5C7CFA','#EDF1FF','book'],st=courseStat(f),{now,old}=courseTopics(f),p=progAll();W.textContent='';W.style.setProperty('--kc',c[0]);
   const hd=hEl('div','chead2 glass','<span class="cblob" style="background:'+c[0]+'"></span><span class="kic" style="background:'+c[1]+'">'+hImg(c[2])+'</span><span class="kmain"><h2></h2><p></p><span class="kbar"><i style="width:'+st.pct+'%"></i></span></span>');
-  hd.querySelector('h2').textContent=f;hd.querySelector('p').textContent=st.n?st.d+' von '+st.n+' Themen geschafft':'Für '+f+' gibt es noch keinen Kurs. Frag Lumo einfach.';hd.querySelector('.kic img').style.filter=icFilter(c[0]);W.appendChild(hd);
+  hd.querySelector('h2').textContent=f;if(st.d)hd.querySelector('.kic').classList.add('gold');hd.querySelector('p').textContent=st.n?st.d+' von '+st.n+' Themen geschafft':'Für '+f+' gibt es noch keinen Kurs. Frag Lumo einfach.';hd.querySelector('.kic img').style.filter=icFilter(c[0]);W.appendChild(hd);
+  if(justDone&&justDone.f===f){hd.querySelector('.kbar').classList.add('shine');const m=hEl('div','cdone','<i></i><span></span>');m.querySelector('span').textContent='„'+justDone.t+'“ sitzt. Stark!';W.appendChild(m);justDone=null}
   W.appendChild(ginBuild(t=>{t=String(t||'').trim();if(t)homeAsk(t)},'Frag Lumo etwas zu '+f+' …'));
   const L=hEl('div','tlist');
   const grp=(title,list)=>{if(!list.length)return;const g=hEl('div','tgrp');g.textContent=title;L.appendChild(g);
     for(const x of list){const[k,t,vid]=x,s=p[f+'|'+t]||0;const r=hEl('div','trow');
-      const sb=hEl('button','tst'+(s?' s'+s:''),s===2?hImg('check'):'');sb.type='button';sb.title=s===2?'Wieder offen':'Als geschafft markieren';sb.addEventListener('click',()=>{progSet(f,t,s===2?1:2);if(s!==2)try{gainXP(10)}catch(e){}renderCourse()});
+      const sb=hEl('button','tst'+(s?' s'+s:''),s===2?hImg('check'):'');sb.type='button';sb.title=s===2?'Wieder offen':'Als geschafft markieren';sb.addEventListener('click',()=>{progSet(f,t,s===2?1:2);if(s!==2){try{gainXP(10)}catch(e){}justDone={f,t};lumoHop()}renderCourse()});
       const tx=hEl('div','ttx','<b></b><small></small>');tx.querySelector('b').textContent=t;tx.querySelector('small').textContent='Klasse '+k+(vid&&LUMO_VIDEOS[vid]?' · Video':'')+(s===2?' · geschafft':s===1?' · angefangen':'');
       const bt=hEl('div','tbtns');if(vid&&LUMO_VIDEOS[vid]){const v=hEl('button','tbtn vid glass',hImg('play'));v.type='button';v.title='Video ansehen';v.addEventListener('click',()=>{progSet(f,t,Math.max(1,s));openVideo(vid)});bt.appendChild(v)}
       const tc=hEl('button','tbtn tch',hImg('school'));tc.type='button';tc.title='Ich erkläre es Lumo';tc.setAttribute('aria-label','Ich erkläre es Lumo');tc.addEventListener('click',()=>{progSet(f,t,Math.max(1,s));startTeach(f,t)});bt.appendChild(tc);
@@ -3122,7 +3151,7 @@ function nextDrill(){const W=$('drillIn');W.textContent='';const D=drill;
   const q=D.q=drillQ(D.d.k);const box=hEl('div','dq glass','<div class="dprog"><span></span><i><b></b></i></div><div class="dtask"></div><div class="dans"></div><p class="dfb" role="status"></p>');
   box.querySelector('.dprog span').textContent=D.d.t+' · '+(D.i+1)+' von 10';box.querySelector('.dprog b').style.width=(D.i/10*100)+'%';box.querySelector('.dtask').textContent=q.q;
   const A=box.querySelector('.dans'),FB=box.querySelector('.dfb');let answered=false;
-  const done=(val,el)=>{if(answered)return;answered=true;const right=String(val).trim().toLowerCase()===q.a.toLowerCase();if(right)D.ok++;
+  const done=(val,el)=>{if(answered)return;answered=true;const right=String(val).trim().toLowerCase()===q.a.toLowerCase();if(right){D.ok++;lumoHop()}
     FB.className='dfb '+(right?'ok':'bad');FB.textContent=right?'Richtig!':'Richtig wäre: '+q.a;if(el)el.classList.add(right?'ok':'bad');
     const n=hEl('button','btn main dnext');n.type='button';n.textContent=D.i>=9?'Ergebnis ansehen':'Weiter';n.addEventListener('click',()=>{D.i++;nextDrill()});box.appendChild(n);n.focus()};
   if(q.opts){for(const o of q.opts){const b=hEl('button','dopt glass');b.type='button';b.textContent=o;b.addEventListener('click',()=>done(o,b));A.appendChild(b)}}
@@ -3141,6 +3170,18 @@ async function homeToday(){const H=$('homeIn');if(!H||!$('pHome').classList.cont
   const sec=hEl('section','hsec');sec.id='hToday';const hh=hEl('div','hsh','<h2>Heute dran</h2>');sec.appendChild(hh);const L=hEl('div','hlist');
   for(const it of items.slice(0,3)){const b=hEl('button','hrow',hImg('calendar')+'<b></b><small></small>');b.type='button';b.querySelector('b').textContent='10 Minuten · '+it.p.title+': '+it.st.t;b.querySelector('small').textContent='Arbeit '+fmtDay(it.ex).replace('Heute','heute');b.addEventListener('click',openPlans);L.appendChild(b)}
   sec.appendChild(L);const after=H.querySelector('.hhead');if(after&&after.nextSibling)H.insertBefore(sec,after.nextSibling);else H.appendChild(sec)}
+
+
+/* ================= Lumo lebt ================= */
+let thinkN=0;const thinkOn=()=>{thinkN++;document.body.classList.add('thinking')},thinkOff=()=>{thinkN=Math.max(0,thinkN-1);if(!thinkN)document.body.classList.remove('thinking')};
+function lumoHop(){document.body.classList.remove('hop');void document.body.offsetWidth;document.body.classList.add('hop');setTimeout(()=>document.body.classList.remove('hop'),750)}
+/* ================= Kopfzeile + Eingabe beim Scrollen ================= */
+{const app=document.querySelector('.app');let lastY=0;
+ document.addEventListener('scroll',e=>{const t=e.target;if(!t||!t.closest||!t.closest('.panel,.msgs,#msgs'))return;const y=t.scrollTop||0;
+   app.classList.toggle('scrolled',y>8);
+   if(t.id==='msgs'){const cb=$('cbox');if(y<lastY-6||t.scrollHeight-y-t.clientHeight<40)cb.classList.remove('slim');else if(y>lastY+6)cb.classList.add('slim')}
+   lastY=y},true);
+}
 
 function openHome(){panel('pHome','Start');renderHome()}
 $('goHome').addEventListener('click',openHome);
